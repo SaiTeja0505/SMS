@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>View Student</title>
+</head>
+<body>
+<h1>Student Details</h1>
+<div th:if="${error}">
+    <p th:text="${error}" style="color:red"></p>
+</div>
+<div th:if="${student}">
+    <p>ID: <span th:text="${student.id}"></span></p>
+    <p>Name: <span th:text="${student.firstName} + ' ' + ${student.lastName}"></span></p>
+    <p>Type: <span th:text="${student.class.simpleName}"></span></p>
+    <p>Fee: <span th:text="${student.calculateFee()}"></span></p>
+</div>
+<p><a th:href="@{/students}">Back</a></p>
+</body>
+</html>

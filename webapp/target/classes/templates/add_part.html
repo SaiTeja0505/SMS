@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Part-Time Student</title>
+</head>
+<body>
+<h1>Add Part-Time Student</h1>
+<form th:action="@{/students/add/part}" method="post" th:object="${student}">
+    <label>ID: <input type="number" th:field="*{id}" required/></label><br/>
+    <label>First Name: <input type="text" th:field="*{firstName}" required/></label><br/>
+    <label>Last Name: <input type="text" th:field="*{lastName}" required/></label><br/>
+    <label>Hours: <input type="number" th:field="*{hours}" required/></label><br/>
+    <label>Rate per Hour: <input type="number" step="0.01" th:field="*{ratePerHour}" required/></label><br/>
+    <button type="submit">Add</button>
+</form>
+<p><a th:href="@{/students}">Back</a></p>
+</body>
+</html>

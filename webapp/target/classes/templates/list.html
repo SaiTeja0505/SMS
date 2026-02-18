@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Students</title>
+</head>
+<body>
+<h1>Students</h1>
+<p>
+    <a th:href="@{/students/add/full}">Add Full-Time</a> |
+    <a th:href="@{/students/add/part}">Add Part-Time</a> |
+    <a th:href="@{/students/sort/id}">Sort by ID</a> |
+    <a th:href="@{/students/sort/firstname}">Sort by First Name</a>
+</p>
+
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Type</th><th>Fee</th><th>Actions</th></tr>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.firstName} + ' ' + ${s.lastName}"></td>
+        <td th:text="${s.class.simpleName}"></td>
+        <td th:text="${s.calculateFee()}"></td>
+        <td>
+            <a th:href="@{/students/view/{id}(id=${s.id})}">View</a>
+            <form th:action="@{/students/delete/{id}(id=${s.id})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

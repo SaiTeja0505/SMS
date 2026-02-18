@@ -45,29 +45,27 @@ public class StudentService {
 
         String sql =
             "INSERT INTO students " +
-            "(student_id, first_name, last_name, type, annual_fee, hourly_fee, hours, rate_per_hour) " +
-            "VALUES (?,?,?,?,?,?,?,?)";
+            "(student_id, first_name, last_name, type, annual_fee, hours, rate_per_hour) " +
+            "VALUES (?,?,?,?,?,?,?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, s.getId());
-            ps.setString(2, s.firstName);
-            ps.setString(3, s.lastName);
+            ps.setString(2, s.getFirstName());
+            ps.setString(3, s.getLastName());
 
             if (s instanceof FullTimeStudent f) {
                 ps.setString(4, "FULL");
                 ps.setDouble(5, f.getAnnualFee());
-                ps.setNull(6, Types.DOUBLE);   // hourly_fee
-                ps.setNull(7, Types.INTEGER);  // hours
-                ps.setNull(8, Types.DOUBLE);   // rate_per_hour
+                ps.setNull(6, Types.INTEGER);  // hours
+                ps.setNull(7, Types.DOUBLE);   // rate_per_hour
             } else {
                 PartTimeStudent p = (PartTimeStudent) s;
                 ps.setString(4, "PART");
                 ps.setNull(5, Types.DOUBLE);   // annual_fee
-                ps.setDouble(6, p.getRatePerHour()); // hourly_fee
-                ps.setInt(7, p.getHours());
-                ps.setDouble(8, p.getRatePerHour());
+                ps.setInt(6, p.getHours());
+                ps.setDouble(7, p.getRatePerHour());
             }
 
             ps.executeUpdate();
